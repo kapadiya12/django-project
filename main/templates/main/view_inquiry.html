@@ -1,0 +1,131 @@
+{% extends 'main/base.html' %}
+{% block content %}
+
+<div class="container mt-4 mb-5">
+
+  <h2 class="mb-4 fw-bold">📨 Inquiry Details</h2>
+
+  <div class="card shadow-lg inquiry-card">
+
+    <div class="card-body p-4">
+
+      <div class="row align-items-start">
+
+        <!-- LEFT IMAGE -->
+        <div class="col-md-5 text-center mb-3 mb-md-0">
+
+          <img src="{{ inquiry.property.image.url }}"
+               class="img-fluid inquiry-main-img">
+
+        </div>
+
+
+        <!-- RIGHT INFO -->
+        <div class="col-md-7">
+
+          <!-- TITLE -->
+          <h3 class="fw-bold mb-1">
+            {{ inquiry.property.title }}
+          </h3>
+
+          <p class="text-muted mb-2">
+            📍 {{ inquiry.property.city }}, {{ inquiry.property.area }}
+          </p>
+
+          <!-- PRICE -->
+          <h4 class="text-primary fw-bold mb-3">
+            ₹ {{ inquiry.property.price }}
+          </h4>
+
+
+          <!-- PROPERTY DETAILS GRID -->
+          <div class="row mb-3">
+
+            <div class="col-6 mb-2">
+              <strong>Type:</strong> {{ inquiry.property.property_type }}
+            </div>
+
+            <div class="col-6 mb-2">
+              <strong>Status:</strong> {{ inquiry.property.status }}
+            </div>
+
+            <div class="col-6 mb-2">
+              <strong>Bedrooms:</strong> {{ inquiry.property.bedrooms }}
+            </div>
+
+            <div class="col-6 mb-2">
+              <strong>Bathrooms:</strong> {{ inquiry.property.bathrooms }}
+            </div>
+
+          </div>
+
+          <hr>
+
+
+          <!-- BUYER DETAILS -->
+          <!-- BUYER DETAILS -->
+<h5 class="fw-bold mb-3">👤 Buyer Information</h5>
+
+<div class="row mb-3">
+
+  <div class="col-md-6 mb-2">
+    <strong>Name:</strong> {{ inquiry.name }}
+  </div>
+
+  <div class="col-md-6 mb-2">
+    <strong>Email:</strong> {{ inquiry.email }}
+  </div>
+
+  <!-- <div class="col-md-6 mb-2">
+    <strong>Phone:</strong> {{ inquiry.phone }}
+  </div> -->
+
+  <div class="col-md-6 mb-2">
+    <strong>Date:</strong> {{ inquiry.created_at|date:"d M Y" }}
+  </div>
+
+</div>
+
+
+        </div>
+
+      </div>
+
+
+      <!-- MESSAGE BOX -->
+      <div class="message-section mt-4">
+
+        <h5 class="fw-bold mb-2">💬 Buyer Message</h5>
+
+        <p>{{ inquiry.message }}</p>
+
+      </div>
+
+
+      <!-- BUTTONS -->
+      <div class="row mt-4 justify-content-end">
+
+        <div class="col-md-4 d-grid gap-2 d-md-flex justify-content-end">
+
+          <a href="{% url 'seller_inquiries' %}"
+             class="btn btn-outline-secondary me-md-2">
+            ⬅ Back
+          </a>
+
+          <a href="{% url 'seller_dashboard' %}"
+             class="btn btn-primary">
+            🏠 Dashboard
+          </a>
+
+        </div>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

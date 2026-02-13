@@ -1,0 +1,46 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+
+<h3>📩 All Inquiries</h3>
+
+<table class="table table-bordered">
+
+<tr>
+  <th>Buyer</th>
+  <th>Seller</th>
+  <th>Property</th>
+  <th>Message</th>
+  <th>Status</th>
+  <th>Date</th>
+</tr>
+
+{% for i in inquiries %}
+
+<tr>
+
+  <td>{{ i.buyer.username }}</td>
+  <td>{{ i.seller.username }}</td>
+  <td>{{ i.property.title }}</td>
+
+  <td>{{ i.message|truncatechars:30 }}</td>
+
+  <td>
+    {% if i.status == 'new' %}
+      <span class="badge bg-danger">New</span>
+    {% elif i.status == 'read' %}
+      <span class="badge bg-warning">Read</span>
+    {% else %}
+      <span class="badge bg-success">Replied</span>
+    {% endif %}
+  </td>
+
+  <td>{{ i.created_at|date:"d M Y" }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

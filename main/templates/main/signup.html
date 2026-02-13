@@ -1,0 +1,220 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+
+<div class="container min-vh-100 d-flex justify-content-center align-items-center">
+
+  <div class="auth-card shadow-lg p-4 rounded" style="width:100%; max-width:420px;">
+
+    <h2 class="text-center mb-4 fw-bold text-primary">
+      Create Account
+    </h2>
+
+    <form method="post" onsubmit="return validateRegister()">
+
+      {% csrf_token %}
+
+      <!-- ================= USERNAME ================= -->
+      <div class="mb-3">
+
+        {{ form.username }}
+
+        {% for error in form.username.errors %}
+          <span class="error-text">{{ error }}</span>
+        {% endfor %}
+
+      </div>
+
+
+      <!-- ================= EMAIL ================= -->
+      <div class="mb-3">
+
+        {{ form.email }}
+
+        {% for error in form.email.errors %}
+          <span class="error-text">{{ error }}</span>
+        {% endfor %}
+
+      </div>
+
+
+      <!-- ================= PHONE ================= -->
+      <div class="mb-3">
+
+        {{ form.phone }}
+
+        {% for error in form.phone.errors %}
+          <span class="error-text">{{ error }}</span>
+        {% endfor %}
+
+      </div>
+
+
+      <!-- ================= ROLE (RADIO) ================= -->
+      <div class="mb-3">
+
+        <label class="form-label fw-bold">
+          Register As
+        </label>
+
+        <div class="d-flex gap-4 mt-1">
+
+          {% for radio in form.role %}
+
+            <div class="form-check">
+
+              {{ radio.tag }}
+
+              <label class="form-check-label ms-1">
+                {{ radio.choice_label }}
+              </label>
+
+            </div>
+
+          {% endfor %}
+
+        </div>
+
+        {% for error in form.role.errors %}
+          <span class="error-text">{{ error }}</span>
+        {% endfor %}
+
+      </div>
+
+
+      <!-- ================= PASSWORD ================= -->
+      <div class="mb-3">
+
+        {{ form.password1 }}
+
+        {% for error in form.password1.errors %}
+          <span class="error-text">{{ error }}</span>
+        {% endfor %}
+
+      </div>
+
+
+      <!-- ================= CONFIRM PASSWORD ================= -->
+      <div class="mb-3">
+
+        {{ form.password2 }}
+
+        {% for error in form.password2.errors %}
+          <span class="error-text">{{ error }}</span>
+        {% endfor %}
+
+      </div>
+
+
+      <!-- ================= SUBMIT ================= -->
+      <button type="submit"
+              class="btn btn-success w-100 py-2 fw-bold">
+
+        Register
+
+      </button>
+
+    </form>
+
+
+    <!-- ================= LOGIN LINK ================= -->
+    <p class="text-center mt-3">
+
+      Already registered?
+      <a href="{% url 'login' %}">Login</a>
+
+    </p>
+
+  </div>
+
+</div>
+
+
+<!-- ================= VALIDATION SCRIPT ================= -->
+
+<script>
+
+function validateRegister(){
+
+    // Get values
+    let username = document.getElementsByName("username")[0].value.trim();
+    let email = document.getElementsByName("email")[0].value.trim();
+    let phone = document.getElementsByName("phone")[0].value.trim();
+
+    let roles = document.getElementsByName("role");
+    let role = "";
+
+    for (let i = 0; i < roles.length; i++) {
+        if (roles[i].checked) {
+            role = roles[i].value;
+            break;
+        }
+    }
+
+    let pass1 = document.getElementsByName("password1")[0].value;
+    let pass2 = document.getElementsByName("password2")[0].value;
+
+
+    // ================= USERNAME =================
+    if(username.length < 4 || username.length > 20){
+        alert("Username must be 4–20 characters.");
+        return false;
+    }
+
+    if(!/^[a-zA-Z0-9]+$/.test(username)){
+        alert("Username must contain only letters and numbers.");
+        return false;
+    }
+
+
+    // ================= EMAIL =================
+    if(!/^\S+@\S+\.\S+$/.test(email)){
+        alert("Enter a valid email address.");
+        return false;
+    }
+
+
+    // ================= PHONE =================
+    if(!/^[0-9]{10}$/.test(phone)){
+        alert("Phone number must be 10 digits.");
+        return false;
+    }
+
+
+    // ================= ROLE =================
+    if(role === ""){
+        alert("Please select account type.");
+        return false;
+    }
+
+
+    // ================= PASSWORD =================
+    if(pass1.length < 8){
+        alert("Password must be at least 8 characters.");
+        return false;
+    }
+
+    if(!/[0-9]/.test(pass1)){
+        alert("Password must contain at least one number.");
+        return false;
+    }
+
+    if(!/[!@#$%^&*]/.test(pass1)){
+        alert("Password must contain at least one symbol.");
+        return false;
+    }
+
+
+    // ================= CONFIRM =================
+    if(pass1 !== pass2){
+        alert("Passwords do not match.");
+        return false;
+    }
+
+
+    return true;
+}
+
+</script>
+
+{% endblock %}

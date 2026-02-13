@@ -1,0 +1,123 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+  <div class="col-md-9">
+
+    <div class="card shadow-lg p-4">
+
+      <h3 class="text-center mb-4 text-primary">
+        ✏️ Edit Property
+      </h3>
+
+
+      <!-- OWNER INFO -->
+
+      <div class="alert alert-info mb-4">
+
+        <h6 class="mb-2">👤 Owner Information</h6>
+
+        <p class="mb-1">
+          <b>Name:</b> {{ request.user.username }}
+        </p>
+
+        <p class="mb-1">
+          <b>Email:</b> {{ request.user.email }}
+        </p>
+
+        <p class="mb-1">
+          <b>Phone:</b> {{ request.user.profile.phone }}
+        </p>
+
+      </div>
+
+
+      <!-- PROPERTY FORM -->
+
+      <form method="post" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <div class="row">
+
+          <div class="col-md-6 mb-3">
+            {{ form.title.label_tag }}
+            {{ form.title }}
+          </div>
+
+          <div class="col-md-6 mb-3">
+            {{ form.city.label_tag }}
+            {{ form.city }}
+          </div>
+
+          <div class="col-md-6 mb-3">
+            {{ form.price.label_tag }}
+            {{ form.price }}
+          </div>
+
+          <div class="col-md-6 mb-3">
+            {{ form.area.label_tag }}
+            {{ form.area }}
+          </div>
+
+          <div class="col-md-6 mb-3">
+            {{ form.property_type.label_tag }}
+            {{ form.property_type }}
+          </div>
+
+          <div class="col-md-6 mb-3">
+            {{ form.status.label_tag }}
+            {{ form.status }}
+          </div>
+
+          <div class="col-md-6 mb-3">
+            {{ form.bedrooms.label_tag }}
+            {{ form.bedrooms }}
+          </div>
+
+          <div class="col-md-6 mb-3">
+            {{ form.bathrooms.label_tag }}
+            {{ form.bathrooms }}
+          </div>
+
+          <div class="col-md-12 mb-3">
+            {{ form.image.label_tag }}
+            {{ form.image }}
+          </div>
+
+          <div class="col-md-12 mb-3">
+            {{ form.description.label_tag }}
+            {{ form.description }}
+          </div>
+
+        </div>
+
+
+        <!-- BUTTONS -->
+
+        <div class="text-center mt-4">
+
+          <button type="submit"
+                  class="btn btn-success px-5">
+            💾 Save Changes
+          </button>
+          <a href="javascript:history.back()"
+   class="btn btn-outline-secondary">
+   ⬅ Back
+</a>
+
+
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

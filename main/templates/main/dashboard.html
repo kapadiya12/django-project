@@ -1,0 +1,33 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+
+<h2>Seller Dashboard</h2>
+
+<p>Welcome, {{ user.username }}</p>
+
+<a href="/add-property/" class="btn btn-success mb-3">
+    Add New Property
+</a>
+
+<h4>Your Properties</h4>
+
+<ul class="list-group">
+
+{% for p in properties %}
+
+<li class="list-group-item">
+
+    {{ p.title }} - ₹{{ p.price }}
+
+</li>
+
+{% empty %}
+
+<li class="list-group-item">No properties yet.</li>
+
+{% endfor %}
+
+</ul>
+
+{% endblock %}

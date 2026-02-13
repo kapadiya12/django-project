@@ -1,0 +1,143 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">📊 Admin Analytics Dashboard</h2>
+
+<!-- ================= SUMMARY CARDS ================= -->
+
+<div class="row text-center mb-4">
+
+  <div class="col-md-3 mb-3">
+    <div class="admin-card p-3">
+      <h6>Total Users</h6>
+      <h3>{{ total_users|default:0 }}</h3>
+    </div>
+  </div>
+
+  <div class="col-md-3 mb-3">
+    <div class="admin-card p-3">
+      <h6>Total Properties</h6>
+      <h3>{{ total_properties|default:0 }}</h3>
+    </div>
+  </div>
+
+  <div class="col-md-3 mb-3">
+    <div class="admin-card p-3">
+      <h6>Total Inquiries</h6>
+      <h3>{{ total_inquiries|default:0 }}</h3>
+    </div>
+  </div>
+
+  <div class="col-md-3 mb-3">
+    <div class="admin-card p-3">
+      <h6>Total Sellers</h6>
+      <h3>{{ sellers|default:0 }}</h3>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ================= CHARTS ================= -->
+
+<div class="row">
+
+  <div class="col-md-6 mb-4">
+
+    <div class="admin-card p-3">
+      <h5 class="text-center">Property Status</h5>
+      <canvas id="propertyChart"></canvas>
+    </div>
+
+  </div>
+
+
+  <div class="col-md-6 mb-4">
+
+    <div class="admin-card p-3">
+      <h5 class="text-center">Inquiry Status</h5>
+      <canvas id="inquiryChart"></canvas>
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ================= CHART JS ================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  /* ================= PROPERTY CHART ================= */
+
+  const approved = Number("{{ approved_properties|default:0 }}");
+  const pending = Number("{{ pending_properties|default:0 }}");
+
+  const propertyCtx = document
+    .getElementById('propertyChart')
+    .getContext('2d');
+
+  new Chart(propertyCtx, {
+
+    type: 'pie',
+
+    data: {
+      labels: ['Approved', 'Pending'],
+
+      datasets: [{
+        label: 'Properties',
+        data: [approved, pending],
+      }]
+    },
+
+    options: {
+      responsive: true,
+    }
+
+  });
+
+
+  /* ================= INQUIRY CHART ================= */
+
+  const newInq = Number("{{ new_inquiries|default:0 }}");
+  const readInq = Number("{{ read_inquiries|default:0 }}");
+
+  const inquiryCtx = document
+    .getElementById('inquiryChart')
+    .getContext('2d');
+
+  new Chart(inquiryCtx, {
+
+    type: 'bar',
+
+    data: {
+      labels: ['New', 'Read'],
+
+      datasets: [{
+        label: 'Inquiries',
+        data: [newInq, readInq],
+      }]
+    },
+
+    options: {
+      responsive: true,
+
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+
+  });
+
+});
+</script>
+
+{% endblock %}

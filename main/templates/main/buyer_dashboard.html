@@ -1,0 +1,253 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+
+<!-- ================= FILTER ================= -->
+
+<!-- ================= ADVANCED SEARCH BAR ================= -->
+
+<div class="advanced-search mb-4">
+
+  <form id="filterForm"
+      class="row g-2 align-items-center flex-nowrap">
+
+  <!-- City -->
+  <div class="col">
+    <input type="text"
+           name="city"
+           class="form-control search-input"
+           placeholder="📍 City">
+  </div>
+
+  <!-- Min Price -->
+  <div class="col">
+    <input type="number"
+           name="min_price"
+           min="0"
+           max="1000000000"
+           class="form-control search-input"
+           placeholder="Min ₹">
+  </div>
+
+  <!-- Max Price -->
+  <div class="col">
+    <input type="number"
+           name="max_price"
+           min="0"
+           max="1000000000"
+           class="form-control search-input"
+           placeholder="Max ₹">
+  </div>
+
+  <!-- Type -->
+  <div class="col">
+    <select name="property_type"
+            class="form-control search-input">
+
+      <option value="">🏠 Type</option>
+      <option>Apartment</option>
+      <option>Villa</option>
+      <option>Plot</option>
+      <option>Commercial</option>
+
+    </select>
+  </div>
+
+  <!-- Bedrooms -->
+  <div class="col">
+    <input type="number"
+           name="bedrooms"
+           min="1"
+           max="1000"
+           class="form-control search-input"
+           placeholder="🛏">
+  </div>
+
+  <!-- Bathrooms -->
+  <div class="col">
+    <input type="number"
+           name="bathrooms"
+           min="1"
+           max="1000"
+           class="form-control search-input"
+           placeholder="🚿">
+  </div>
+
+  <!-- Sort -->
+  <div class="col">
+    <select name="sort"
+            class="form-control search-input">
+
+      <option value="">Sort</option>
+      <option value="price_low">₹ ↑</option>
+      <option value="price_high">₹ ↓</option>
+      <option value="newest">🆕</option>
+
+    </select>
+  </div>
+
+  <!-- Search Button -->
+  <div class="col-auto">
+    <button type="submit"
+            class="btn btn-primary px-4">
+      🔍
+    </button>
+  </div>
+
+</form>
+
+</div>
+
+
+<h3>Buyer Dashboard</h3>
+
+
+<!-- ================= LIST ================= -->
+
+<div class="row" id="propertyContainer">
+
+  {% for p in properties %}
+
+  <div class="col-md-4 mb-4 property-card">
+
+    <div class="card shadow">
+
+      <img src="{{ p.image.url }}" height="200" class="card-img-top">
+
+      <div class="card-body">
+
+        <h5>{{ p.title }}</h5>
+        <p>📍 {{ p.city }}</p>
+        <p class="fw-bold text-primary">₹ {{ p.price }}</p>
+
+        <a href="{% url 'property_detail' p.id %}"
+           class="btn btn-outline-primary btn-sm">
+          View Details
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  {% endfor %}
+
+</div>
+
+
+<!-- ================= LOAD MORE ================= -->
+
+<div class="text-center">
+<button id="loadMoreBtn"
+        class="btn btn-outline-primary px-4 mt-3"
+        style="display: inline-block;">
+  ⬇ Load More
+</button>
+
+
+</div>
+
+
+<script>
+
+let offset = {{ initial_count|default:0 }};
+const limit = 6;
+
+
+const loadBtn = document.getElementById("loadMoreBtn");
+const container = document.getElementById("propertyContainer");
+const form = document.getElementById("filterForm");
+
+
+function loadMore() {
+
+  let params = new URLSearchParams(new FormData(form));
+
+  params.append("offset", offset);
+
+
+  fetch(`?${params.toString()}`, {
+    headers: {
+      "X-Requested-With": "XMLHttpRequest"
+    }
+  })
+
+  .then(res => res.json())
+
+  .then(data => {
+
+    data.data.forEach(p => {
+
+      container.innerHTML += `
+
+      <div class="col-md-4 mb-4">
+
+        <div class="card shadow">
+
+          <img src="${p.image}" height="200" class="card-img-top">
+
+          <div class="card-body">
+
+            <h5>${p.title}</h5>
+            <p>📍 ${p.city}</p>
+            <p class="fw-bold text-primary">₹ ${Number(p.price).toLocaleString('en-IN')}</p>
+
+
+            <a href="/property/${p.id}/"
+               class="btn btn-outline-primary btn-sm">
+              View Details
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+      `;
+    });
+
+
+    offset += data.data.length;
+
+
+    if (!data.has_more) {
+      loadBtn.style.display = "none";
+    }
+
+  });
+
+}
+
+form.addEventListener("submit", function(e){
+
+  e.preventDefault();
+
+  const min = form.min_price.value;
+  const max = form.max_price.value;
+
+  if (min && max && Number(min) > Number(max)) {
+
+    alert("❌ Min price cannot be greater than Max price");
+    return false;
+  }
+
+  // Reset for new search
+  offset = 0;
+  container.innerHTML = "";
+
+  // Show Load More again
+  loadBtn.style.display = "inline-block";
+
+  // Load first batch
+  loadMore();
+
+});
+
+loadBtn.addEventListener("click", loadMore);
+
+
+
+</script>
+
+{% endblock %}

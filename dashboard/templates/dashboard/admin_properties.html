@@ -1,0 +1,73 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+
+<h3>🏘 Manage Properties</h3>
+
+<table class="table table-bordered">
+
+  <thead class="table-light">
+
+    <tr>
+      <th>Title</th>
+      <th>Owner</th>
+      <th>Price</th>
+      <th>Status</th>
+      <th>Approved</th>
+      <th>Actions</th>
+    </tr>
+
+  </thead>
+
+  <tbody>
+
+  {% for p in properties %}
+
+    <tr>
+
+      <td>{{ p.title }}</td>
+      <td>{{ p.owner.username }}</td>
+      <td>₹ {{ p.price }}</td>
+      <td>{{ p.status }}</td>
+
+      <td>
+        {% if p.approved %}
+          ✅
+        {% else %}
+          ❌
+        {% endif %}
+      </td>
+      <td class="action-buttons">
+
+  <!-- EDIT -->
+  <a href="{% url 'edit_property' p.id %}"
+     class="btn btn-sm btn-warning me-1">
+     ✏️ Edit
+  </a>
+
+  <!-- DELETE -->
+  <a href="{% url 'delete_property' p.id %}"
+     class="btn btn-sm btn-danger me-1">
+     🗑 Delete
+  </a>
+
+  <!-- APPROVE (Only if not approved) -->
+  {% if not p.approved %}
+  <a href="{% url 'approve_property' p.id %}"
+     class="btn btn-sm btn-success">
+     ✅ Approve
+  </a>
+  {% endif %}
+
+</td>
+
+
+    </tr>
+
+  {% endfor %}
+
+  </tbody>
+
+</table>
+
+{% endblock %}

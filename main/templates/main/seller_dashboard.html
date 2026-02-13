@@ -1,0 +1,170 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Seller Dashboard</h2>
+
+<p class="text-muted">
+  Manage your properties
+</p>
+
+<a href="{% url 'add_property' %}" class="btn btn-success mb-3">
+  + Add New Property
+</a>
+
+
+<!-- ================= PROPERTY LIST ================= -->
+
+<div class="row" id="propertyContainer">
+
+  {% for p in properties %}
+
+  <div class="col-md-4 mb-4 property-card">
+
+    <div class="card shadow">
+
+      <img src="{{ p.image.url }}"
+           class="card-img-top"
+           height="200">
+
+      <div class="card-body">
+
+        <h5>{{ p.title }}</h5>
+
+        <p>📍 {{ p.city }}</p>
+
+        <p class="fw-bold text-primary">
+          ₹ {{ p.price }}
+        </p>
+
+        <div class="d-flex gap-2">
+
+          <a href="{% url 'edit_property' p.id %}"
+             class="btn btn-warning btn-sm">
+            Edit
+          </a>
+
+          <a href="{% url 'delete_property' p.id %}"
+             class="btn btn-danger btn-sm"
+             onclick="return confirm('Are you sure?');">
+            Delete
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  {% empty %}
+
+    <p>You have not added any properties.</p>
+
+  {% endfor %}
+
+</div>
+
+
+<!-- ================= LOAD MORE ================= -->
+
+{% if total > properties|length %}
+
+<div class="text-center mt-4">
+
+  <button id="loadMoreBtn"
+          class="btn btn-outline-primary px-4">
+    ⬇ Load More
+  </button>
+
+</div>
+
+{% endif %}
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+let offset = {{ properties|length }};
+const limit = 6;
+
+const loadBtn = document.getElementById("loadMoreBtn");
+const container = document.getElementById("propertyContainer");
+
+
+function loadMore() {
+
+  fetch(`?offset=${offset}`, {
+    headers: {
+      "X-Requested-With": "XMLHttpRequest"
+    }
+  })
+
+  .then(res => res.json())
+
+  .then(data => {
+
+    data.data.forEach(p => {
+
+      container.innerHTML += `
+
+      <div class="col-md-4 mb-4">
+
+        <div class="card shadow">
+
+          <img src="${p.image}"
+               height="200"
+               class="card-img-top">
+
+          <div class="card-body">
+
+            <h5>${p.title}</h5>
+
+            <p>📍 ${p.city}</p>
+
+            <p class="fw-bold text-primary">
+              ₹ ${p.price}
+            </p>
+
+            <div class="d-flex gap-2">
+
+              <a href="/edit-property/${p.id}/"
+                 class="btn btn-warning btn-sm">
+                Edit
+              </a>
+
+              <a href="/delete-property/${p.id}/"
+                 class="btn btn-danger btn-sm">
+                Delete
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+      `;
+    });
+
+
+    offset += data.data.length;
+
+
+    if (!data.has_more) {
+      loadBtn.style.display = "none";
+    }
+
+  });
+
+}
+
+
+loadBtn.addEventListener("click", loadMore);
+
+</script>
+
+{% endblock %}

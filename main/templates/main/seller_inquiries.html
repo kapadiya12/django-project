@@ -1,0 +1,66 @@
+{% extends 'main/base.html' %}
+{% block content %}
+
+<h3 class="mb-4">📩 Seller Inquiries</h3>
+
+{% if inquiries %}
+
+<table class="table table-bordered">
+
+  <thead class="table-light">
+    <tr>
+      <th>Buyer</th>
+      <th>Property</th>
+      <th>Date</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+  {% for i in inquiries %}
+
+    <tr>
+
+      <td>{{ i.buyer.username }}</td>
+
+      <td>{{ i.property.title }}</td>
+
+      <td>{{ i.created_at|date:"d M Y" }}</td>
+
+      <td>
+        {% if i.status == 'new' %}
+          <span class="badge bg-danger">New</span>
+        {% else %}
+          <span class="badge bg-success">Read</span>
+        {% endif %}
+      </td>
+
+      <td>
+        <a href="{% url 'view_inquiry' i.id %}"
+           class="btn btn-primary btn-sm">
+          View
+        </a>
+      </td>
+
+    </tr>
+
+  {% endfor %}
+
+  </tbody>
+
+</table>
+
+{% else %}
+
+<p>No inquiries yet.</p>
+
+{% endif %}
+
+<a href="{% url 'seller_dashboard' %}"
+   class="btn btn-secondary mt-3">
+⬅ Back
+</a>
+
+{% endblock %}

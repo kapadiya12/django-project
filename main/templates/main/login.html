@@ -1,0 +1,52 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+
+<div class="auth-container">
+
+  <div class="auth-card">
+
+    <h2>Login</h2>
+
+    <form method="post">
+
+      {% csrf_token %}
+
+
+      <!-- Username -->
+      <div class="mb-3">
+        {{ form.username }}
+      </div>
+
+
+      <!-- Password -->
+      <div class="mb-3">
+        {{ form.password }}
+      </div>
+
+
+      <!-- Backend Errors -->
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">
+          {{ form.non_field_errors }}
+        </div>
+      {% endif %}
+
+
+      <button type="submit">
+        Login
+      </button>
+
+    </form>
+
+
+    <p>
+      New user?
+      <a href="/signup/">Register</a>
+    </p>
+
+  </div>
+
+</div>
+
+{% endblock %}
